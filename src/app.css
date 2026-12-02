@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* ---------- colors + fonts usable as Tailwind classes ----------
+   e.g.  bg-parchment  text-ink  text-kuq  font-display  font-body   */
+@theme {
+	--color-parchment: #f3ead8;
+	--color-linen: #e9dcc2;
+	--color-ink: #2a1a12;
+	--color-kuq: #a51d24; /* Albanian red */
+	--color-kuq-dark: #7d1218;
+	--color-wood: #6b3b1f;
+	--color-gold: #b98a3c;
+
+	--font-display: 'Cormorant Garamond', Georgia, serif;
+	--font-body: 'Spectral', Georgia, serif;
+}
+
+body {
+	@apply bg-parchment font-body text-ink antialiased;
+}
+
+/* traditional geometric band (like Albanian kilims / xhubleta embroidery) */
+.pattern-band {
+	background-color: var(--color-kuq);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M20 1 L29 10 L20 19 L11 10Z' fill='%232a1a12'/%3E%3Cpath d='M20 6 L24 10 L20 14 L16 10Z' fill='%23f3ead8'/%3E%3Cpath d='M0 1 L9 10 L0 19Z M40 1 L31 10 L40 19Z' fill='%237d1218'/%3E%3C/svg%3E");
+	background-size: 40px 20px;
+	background-repeat: repeat-x;
+	background-position: center;
+}
+
+/* soft paper texture */
+.paper {
+	background-image:
+		radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* double ornamental frame */
+.frame {
+	border: 1px solid var(--color-ink);
+	outline: 1px solid var(--color-ink);
+	outline-offset: 4px;
+}
